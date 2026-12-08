@@ -10,12 +10,21 @@ jobs:
         with:
           java-version: '25'
           distribution: 'microsoft'
-      - name: build
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.8.2'
+      - name: susun project
         run: |
-          cd "$(dirname "$(find . -name gradlew -not -path './.git/*' | head -1)")"
-          chmod +x ./gradlew
-          ./gradlew build
+          SRCDIR=$(dirname "$(dirname "$(dirname "$(dirname "$(find . -name HeldShift.java -not -path './.git/*' | head -1)")")")")
+          mkdir -p /tmp/proj
+          cp -r "$SRCDIR" /tmp/proj/src
+          for f in build.gradle gradle.properties settings.gradle LICENSE; do
+            cp "$(find . -name "$f" -not -path './.git/*' | head -1)" /tmp/proj/
+          done
+      - name: build
+        working-directory: /tmp/proj
+        run: gradle build --no-daemon
       - uses: actions/upload-artifact@v7
         with:
           name: Artifacts
-          path: '**/build/libs/*.jar'
+          path: /tmp/proj/build/libs/*.jar

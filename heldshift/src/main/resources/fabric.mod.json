@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "heldshift",
+	"version": "${version}",
+	"name": "Held Shift",
+	"description": "Geser posisi teks nama item yang dipegang di atas hotbar, bisa diatur dari dalam game (tombol H).",
+	"authors": ["Nata"],
+	"license": "CC0-1.0",
+	"icon": "assets/heldshift/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["heldshift.HeldShift"]
+	},
+	"mixins": [
+		{
+			"config": "heldshift.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
